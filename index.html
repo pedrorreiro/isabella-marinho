@@ -656,7 +656,7 @@ details[open] .mais{transform:rotate(45deg);background:var(--rosa-100);border-co
    Vazio = recurso desligado. Célula vazia = vale o que já está no site.
    Se a planilha falhar, o site continua exatamente como está. (passo a passo em ferramentas/planilha/LEIA-ME.md) */
 (() => {
-  const ID = '1wLlrPtheaG5U93GckJa2IxYd_dHH-a1xSPvhpQOTluY';
+  const ID = '2PACX-1vTWhwBU2hSt71mbHyBLqJUHwPLILzh8kpYaYA0iqqEcwo0ocPsuZTX6ZPww1aDPEWF85UhuBuTUoc4B'; // código da planilha publicada na web
   const ABAS = [101, 102, 103, 104, 105, 106];
   if (!ID || !ABAS.length) return;
   const CACHE = 'planilha-site-v2';
@@ -788,7 +788,7 @@ details[open] .mais{transform:rotate(45deg);background:var(--rosa-100);border-co
 
   const buscar = (gid) => {
     const ctl = new AbortController(); const parar = setTimeout(() => ctl.abort(), 8000);
-    return fetch('https://docs.google.com/spreadsheets/d/' + ID + '/export?format=csv&gid=' + gid, { signal: ctl.signal })
+    return fetch('https://docs.google.com/spreadsheets/d/e/' + ID + '/pub?gid=' + gid + '&single=true&output=csv', { signal: ctl.signal })
       .then((r) => { if (!r.ok) { const e = new Error(); e.status = r.status; throw e; } return r.text(); })
       .then((t) => { if (/<html/i.test(t.slice(0, 300))) { const e = new Error(); e.status = 403; throw e; } return t; })
       .finally(() => clearTimeout(parar));
